@@ -1,0 +1,15 @@
+<h1>Campaigns</h1>
+<p>loading={{ loading }} campaigns={{ campaigns.length }} error={{ error }}</p>
+
+<div *ngIf="loading; else loaded">Lade...</div>
+
+<ng-template #loaded>
+  <div *ngIf="error">{{ error }}</div>
+
+  <ul *ngIf="!error">
+    <li *ngFor="let c of campaigns">
+      <strong>{{ c.name }}</strong>
+      <span> — {{ c.status }} — Start: {{ c.start_date }}</span>
+    </li>
+  </ul>
+</ng-template>
